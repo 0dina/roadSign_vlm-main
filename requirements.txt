@@ -1,0 +1,11 @@
+# Install a PyTorch build compatible with your CUDA environment.
+# These dependencies are not a locked reproduction environment.
+torch
+ultralytics
+transformers
+accelerate
+bitsandbytes
+pandas
+matplotlib
+tqdm
+Pillow
