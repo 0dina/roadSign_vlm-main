@@ -15,13 +15,24 @@ Designed to bridge the gap between **"machine detection confidence"** and **"hum
 <img width="1204" height="827" alt="스크린샷 2025-12-15 19 35 26" src="https://github.com/user-attachments/assets/50f4ffe5-4064-4f2d-9f83-7b9655c84c43" />
 ---
 
+## Repository layout
+
+- [vlmtest.py](vlmtest.py): batch inference and report generation
+- [requirements.txt](requirements.txt): Python dependencies
+- `input_images/`: local JPG/PNG inputs (not tracked)
+- `output_results/`: generated annotations and CSV report (not tracked)
+
+Run commands from the repository root. Install PyTorch for your CUDA environment, then install the remaining dependencies with `python -m pip install -r requirements.txt`. The 4-bit LLaVA configuration requires compatible PyTorch, Transformers, Accelerate and bitsandbytes versions; this repository does not pin a tested environment.
+
+The class-specific prompts assume the eight traffic-sign classes used by the custom `best.pt` model. The generic `yolov8n.pt` fallback is not an equivalent traffic-sign model; supply compatible weights for the intended assessment.
+
 ## HOW TO USE 
 
 
 1.  **Environment Setup**
-    Ensure you have Python 3.8+ and a CUDA-capable GPU. Install the required libraries:
+    Use a Python environment compatible with your PyTorch/CUDA stack. Install the required libraries:
     ```bash
-    pip install torch ultralytics transformers accelerate bitsandbytes pandas matplotlib tqdm
+    python -m pip install -r requirements.txt
     ```
 
 2.  **Prepare Input Images**
@@ -30,7 +41,7 @@ Designed to bridge the gap between **"machine detection confidence"** and **"hum
 3.  **Run the Analysis**
     Execute the main batch processing script:
     ```bash
-    python run_batch_vlm.py
+    python vlmtest.py
     ```
     *Note: The script automatically loads `best.pt` if available, or falls back to `yolov8n.pt`.*
 
@@ -38,7 +49,6 @@ Designed to bridge the gap between **"machine detection confidence"** and **"hum
     Go to the `output_results` folder to find:
     -   **`analyzed_*.jpg`**: Annotated images with status-coded bounding boxes.
     -   **`final_quality_report.csv`**: Detailed logs including detection confidence and VLM reasoning text.
-    -   **`class_statistics.csv`**: Statistical summary of pass/fail rates.
 
 ---
 
@@ -70,7 +80,7 @@ This project separates the role of **Detection** and **Reasoning** to maximize r
 
 ## 🛠️ Tech Stack
 
-* **Language**: Python 3.8+
+* **Language**: Python (version depends on the selected ML stack)
 * **Object Detection**: YOLOv8 (Ultralytics)
 * **Vision-Language Model**: LLaVA-1.5-7B (Hugging Face Transformers)
 * **Optimization**: BitsAndBytes (4-bit Quantization), Accelerate
@@ -109,9 +119,9 @@ This work demonstrates how Vision-Language Models can **augment conventional obj
 ## 사용 방법
 
 1.  **환경 설정**
-    Python 3.8 이상 및 CUDA 지원 GPU가 필요합니다. 필수 라이브러리를 설치하세요:
+    PyTorch/CUDA 및 4-bit 모델 로딩과 호환되는 Python 환경을 준비하고 의존성을 설치하세요:
     ```bash
-    pip install torch ultralytics transformers accelerate bitsandbytes pandas matplotlib tqdm
+    python -m pip install -r requirements.txt
     ```
 
 2.  **이미지 준비**
@@ -120,7 +130,7 @@ This work demonstrates how Vision-Language Models can **augment conventional obj
 3.  **분석 실행**
     메인 스크립트를 실행합니다:
     ```bash
-    python run_batch_vlm.py
+    python vlmtest.py
     ```
     *참고: 폴더 내에 학습된 `best.pt`가 없으면 자동으로 `yolov8n.pt`를 다운로드하여 사용합니다.*
 
@@ -128,7 +138,6 @@ This work demonstrates how Vision-Language Models can **augment conventional obj
     `output_results` 폴더에서 다음을 확인하세요:
     -   **`analyzed_*.jpg`**: 상태별 색상(초록/주황/빨강) 박스가 쳐진 이미지
     -   **`final_quality_report.csv`**: 탐지 신뢰도, VLM 원문 답변, 최종 판정이 포함된 로그
-    -   **`class_statistics.csv`**: 표지판 종류별 불량률 통계
 
 ---
 
@@ -155,7 +164,7 @@ This work demonstrates how Vision-Language Models can **augment conventional obj
 
 ## 🛠️ 사용 기술 (Tech Stack)
 
-* **Language**: Python 3.8+
+* **Language**: Python (version depends on the selected ML stack)
 * **Object Detection**: YOLOv8 (Ultralytics)
 * **Vision-Language Model**: LLaVA-1.5-7B (Hugging Face Transformers)
 * **Optimization**: BitsAndBytes (4-bit Quantization), Accelerate
@@ -222,7 +231,3 @@ Ethical Considerations
 * 본 저장소는 저작권이 제한된 데이터셋을 재배포하지 않습니다
 * 본 프로젝트의 목적은 데이터 공개가 아닌 시스템 설계 및 추론 로직 검증입니다
 * 이미지 소유자가 출처 표기 또는 삭제를 요청할 경우 즉시 조치합니다
-
-
-
-

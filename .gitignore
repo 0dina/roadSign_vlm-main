@@ -22,5 +22,22 @@
 /output_results_v4
 /output_results_v5
 /output_results_v6
-/run_batch_vlm.py
 /__MACOSX
+
+# Local files and generated artifacts
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.py[cod]
+/.venv*/
+/venv/
+.ipynb_checkpoints/
+.pytest_cache/
+/output_results*/
+/yolov8n.pt

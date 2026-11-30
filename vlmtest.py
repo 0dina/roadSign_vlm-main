@@ -13,7 +13,7 @@ import matplotlib.patches as patches
 # 1. Environment & Model Setup
 # =========================================================
 INPUT_FOLDER = "input_images"
-OUTPUT_FOLDER = "output_results_final_final_test_final"
+OUTPUT_FOLDER = "output_results"
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 print("🚀 Traffic Sign Quality Assessment (Final Portfolio Version)")
